@@ -5,10 +5,10 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "build": "webpack --config webpack.config.cjs --mode production",
-    "start:api": "node -r esm ./src/api.js",
-    "start:server": "node -r esm ./src/server.js",
-    "start": "npm run build && concurrently \"npm run start:api\" \"npm run start:server\""
+    "build": "node init && webpack --config webpack.config.cjs --mode production",
+    "start:api": "node init && node -r esm ./src/api.js",
+    "start:server": "node init && node -r esm ./src/server.js",
+    "start": "node init && npm run build && concurrently \"npm run start:api\" \"npm run start:server\""
   },
   "keywords": [],
   "author": "",
